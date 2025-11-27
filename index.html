@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>(H1)Teste</h1>
+    <p>(p)paragrafo manual. abaixo segue texto carregado via js:</p>
+
+    <!DOCTYPE html>
+<html>
+<body>
+
+<script>
+const url = "https://docs.google.com/document/d/1RQ0th97pQxPAUjsJjnOmbnf2GLE_BWXyzPDnZ9oJvu4/export?format=txt";
+//url deve ser editada para ficar assim: https://docs.google.com/document/d/ID/export?format=txt (id é o quem vem depois do /d/ até a primeira barra seguinte)
+
+fetch(url)
+  .then(response => response.text())
+  .then(texto => {
+      
+      const linhas = texto.split('\n'); // separa por linhas
+
+      linhas.forEach(linha => {
+          linha = linha.trim();
+
+          if (linha.startsWith('#titulo#')) {
+              const conteudo = linha.replace('#titulo#', '').trim();
+              const h2 = document.createElement('h2');
+              h2.textContent = conteudo;
+              document.body.appendChild(h2);
+
+          } else if (linha.startsWith('#paragrafo#')) {
+              const conteudo = linha.replace('#paragrafo#', '').trim();
+              const p = document.createElement('p');
+              p.textContent = conteudo;
+              document.body.appendChild(p);
+          }
+      });
+
+  })
+  .catch(error => console.error("Erro ao carregar o arquivo:", error));
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>
